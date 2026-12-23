@@ -3076,7 +3076,11 @@ final class ChatComposerView: UIView, UITextViewDelegate {
     let start = CACurrentMediaTime()  // DEBUG ONLY, do not merge
     onBeginEditing?()
     updateComposer()
+    #if !LODY_SHARE_EXTENSION
     attachmentOverlay.traceEvent("prompt began editing \(Int((CACurrentMediaTime() - start) * 1000))ms")
+    #else
+    _ = start
+    #endif
   }
   func textViewDidEndEditing(_ textView: UITextView) {
     setFullScreen(false)
