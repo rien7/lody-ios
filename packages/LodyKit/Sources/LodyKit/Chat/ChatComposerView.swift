@@ -1292,6 +1292,8 @@ final class ChatComposerView: UIView, UITextViewDelegate {
     ])
 #else
     attachmentOverlay.anchorTransition = .fade
+    // DEBUG ONLY, do not merge: frame trace for the overlay flash investigation.
+    AnchoredOverlayController.debugTrace = true
     attachmentOverlay.onDismiss = { [weak self] in self?.releaseOverlayHold() }
     // Quicker with a slight overshoot on iPhone, as the system's context menus.
     if ChatAttachmentMenu.isPhone { attachmentOverlay.spring = .snappy }
