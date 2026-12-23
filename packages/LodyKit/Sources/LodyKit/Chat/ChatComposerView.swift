@@ -1833,6 +1833,7 @@ final class ChatComposerView: UIView, UITextViewDelegate {
     if overlayHeldFocus == nil {
       overlayHeldFocus = editing
       onHoldPosition?(true)
+      attachmentOverlay.traceEvent("composer held (focused: \(editing))")
     }
     var width: CGFloat = 360
     if ChatAttachmentMenu.isPhone, inputSurface.window != nil {
@@ -1847,6 +1848,7 @@ final class ChatComposerView: UIView, UITextViewDelegate {
     guard overlayHeldFocus != nil else { return }
     overlayHeldFocus = nil
     onHoldPosition?(false)
+    attachmentOverlay.traceEvent("composer released")
     updateComposer()
   }
 
